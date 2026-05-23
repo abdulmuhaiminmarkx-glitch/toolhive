@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ToolHive — 20+ free online tools for text, images, SEO, and developers. No signup, no cost, instant results.">
+<title>ToolHive — Free Online Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a40;
+    --accent: #f0e040;
+    --accent2: #40e0f0;
+    --accent3: #f040a0;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .logo span { color: var(--text); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(240,224,64,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(240,224,64,0.1);
+    border: 1px solid rgba(240,224,64,0.3);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.6s 0.1s ease both;
+    margin-bottom: 1.2rem;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    display: flex;
+    max-width: 480px; margin: 0 auto 1rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .search-wrap input {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-right: none;
+    border-radius: 0.5rem 0 0 0.5rem;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    padding: 0.8rem 1.2rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .search-wrap button {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 0 0.5rem 0.5rem 0;
+    padding: 0 1.4rem;
+    font-family: var(--font-head);
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .search-wrap button:hover { opacity: 0.85; }
+
+  /* STATS */
+  .stats {
+    display: flex; gap: 2rem; justify-content: center;
+    flex-wrap: wrap;
+    padding: 2rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 2rem;
+  }
+
+  /* CATEGORY TABS */
+  .tabs-section { padding: 2.5rem 2rem 0; }
+  .tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .tab {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab:hover { color: var(--text); border-color: var(--muted); }
+  .tab.active {
+    background: rgba(240,224,64,0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* TOOL GRID */
+  .tools-section {
+    padding: 2.5rem 2rem 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    display: none;
+  }
+  .tool-card.visible { display: block; }
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .tool-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(240,224,64,0.08);
+  }
+
+  .tool-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .tool-name {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+
+  .tool-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .tool-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .tool-tag.text { border-color: rgba(240,224,64,0.3); color: var(--accent); background: rgba(240,224,64,0.05); }
+  .tool-tag.image { border-color: rgba(64,224,240,0.3); color: var(--accent2); background: rgba(64,224,240,0.05); }
+  .tool-tag.seo { border-color: rgba(240,64,160,0.3); color: var(--accent3); background: rgba(240,64,160,0.05); }
+  .tool-tag.dev { border-color: rgba(100,200,100,0.3); color: #80e080; background: rgba(100,200,100,0.05); }
+  .tool-tag.calc { border-color: rgba(200,150,255,0.3); color: #c896ff; background: rgba(200,150,255,0.05); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalIn 0.25s ease;
+  }
+
+  .modal-header {
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .modal-title {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.3rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+
+  .modal-close {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 32px; height: 32px;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+
+  .modal-body { padding: 1.5rem; }
+
+  textarea, .modal-body input[type=text], .modal-body input[type=number] {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    padding: 1rem;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea:focus, .modal-body input:focus { border-color: var(--accent); }
+
+  .btn {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-top: 1rem;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn-sec {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    margin-left: 0.5rem;
+  }
+  .btn-sec:hover { border-color: var(--accent); opacity: 1; }
+
+  .result-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    min-height: 60px;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .stat-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+    text-align: center;
+  }
+  .stat-item-num {
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-item-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    margin-top: 0.2rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    margin-bottom: 0.4rem;
+    margin-top: 0.8rem;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    h1 { font-size: 2.2rem; }
+    .hero { padding: 4rem 1rem 2rem; }
+    .tools-section { padding: 2rem 1rem 4rem; }
+  }
+
+  .copy-notice {
+    font-size: 0.75rem; color: var(--accent);
+    font-family: var(--font-mono);
+    display: inline-block; margin-left: 0.5rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .copy-notice.show { opacity: 1; }
+
+  select {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+    outline: none;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  .color-preview {
+    width: 100%; height: 80px;
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  input[type=color] {
+    width: 100%; height: 60px;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--card);
+    cursor: pointer;
+    padding: 0.3rem;
+  }
+
+  .flex-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🔧 Tool<span>Hive</span></div>
+  <ul class="nav-links">
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="https://github.com" target="_blank">GitHub</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">✦ 100% Free · No Signup · Works Instantly</div>
+  <h1>Every tool you need,<br><em>completely free.</em></h1>
+  <p>20+ online tools for text, images, SEO, calculations & dev. No ads on tools. No account needed.</p>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Search tools... e.g. 'word counter'" oninput="filterTools()">
+    <button onclick="filterTools()">Search</button>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">20+</div><div class="stat-label">free tools</div></div>
+  <div class="stat"><div class="stat-num">0₹</div><div class="stat-label">cost ever</div></div>
+  <div class="stat"><div class="stat-num">∞</div><div class="stat-label">uses</div></div>
+  <div class="stat"><div class="stat-num">⚡</div><div class="stat-label">instant results</div></div>
+</div>
+
+<hr class="divider">
+
+<div class="tabs-section" id="tools">
+  <div class="tabs">
+    <div class="tab active" onclick="filterCategory('all', this)">All Tools</div>
+    <div class="tab" onclick="filterCategory('text', this)">✍️ Text</div>
+    <div class="tab" onclick="filterCategory('image', this)">🖼️ Image</div>
+    <div class="tab" onclick="filterCategory('seo', this)">🔍 SEO</div>
+    <div class="tab" onclick="filterCategory('dev', this)">💻 Dev</div>
+    <div class="tab" onclick="filterCategory('calc', this)">🧮 Calculator</div>
+  </div>
+</div>
+
+<section class="tools-section">
+  <div class="section-label" id="toolCount">All Tools</div>
+  <div class="tool-grid" id="toolGrid">
+
+    <!-- TEXT TOOLS -->
+    <div class="tool-card visible" data-cat="text" data-name="word counter character counter" onclick="openTool('wordcount')">
+      <span class="tool-icon">📝</span>
+      <div class="tool-name">Word & Character Counter</div>
+      <div class="tool-desc">Count words, characters, sentences and paragraphs in any text instantly.</div>
+      <span class="tool-tag text">text</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="text" data-name="case converter uppercase lowercase" onclick="openTool('case')">
+      <span class="tool-icon">🔡</span>
+      <div class="tool-name">Case Converter</div>
+      <div class="tool-desc">Convert text to UPPERCASE, lowercase, Title Case, or camelCase.</div>
+      <span class="tool-tag text">text</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="text" data-name="lorem ipsum generator dummy text" onclick="openTool('lorem')">
+      <span class="tool-icon">📄</span>
+      <div class="tool-name">Lorem Ipsum Generator</div>
+      <div class="tool-desc">Generate placeholder dummy text for your designs and mockups.</div>
+      <span class="tool-tag text">text</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="text" data-name="text reverser flip reverse" onclick="openTool('reverse')">
+      <span class="tool-icon">🔄</span>
+      <div class="tool-name">Text Reverser</div>
+      <div class="tool-desc">Reverse any text string or flip word order instantly.</div>
+      <span class="tool-tag text">text</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="text" data-name="duplicate line remover unique" onclick="openTool('dedupe')">
+      <span class="tool-icon">🧹</span>
+      <div class="tool-name">Remove Duplicate Lines</div>
+      <div class="tool-desc">Remove duplicate lines from a list and keep only unique entries.</div>
+      <span class="tool-tag text">text</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="text" data-name="text to slug url slug" onclick="openTool('slug')">
+      <span class="tool-icon">🔗</span>
+      <div class="tool-name">Text to URL Slug</div>
+      <div class="tool-desc">Convert any title or heading into a clean, SEO-friendly URL slug.</div>
+      <span class="tool-tag text">text</span>
+    </div>
+
+    <!-- IMAGE TOOLS -->
+    <div class="tool-card visible" data-cat="image" data-name="color picker hex rgb color code" onclick="openTool('colorpicker')">
+      <span class="tool-icon">🎨</span>
+      <div class="tool-name">Color Picker & Converter</div>
+      <div class="tool-desc">Pick any color and convert between HEX, RGB, and HSL formats.</div>
+      <span class="tool-tag image">image</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="image" data-name="gradient generator css background" onclick="openTool('gradient')">
+      <span class="tool-icon">🌈</span>
+      <div class="tool-name">CSS Gradient Generator</div>
+      <div class="tool-desc">Create beautiful CSS gradients visually and copy the code.</div>
+      <span class="tool-tag image">image</span>
+    </div>
+
+    <!-- SEO TOOLS -->
+    <div class="tool-card visible" data-cat="seo" data-name="meta tag generator seo title description" onclick="openTool('metatag')">
+      <span class="tool-icon">🏷️</span>
+      <div class="tool-name">Meta Tag Generator</div>
+      <div class="tool-desc">Generate HTML meta tags for SEO, Open Graph, and Twitter Cards.</div>
+      <span class="tool-tag seo">seo</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="seo" data-name="keyword density checker seo" onclick="openTool('keyword')">
+      <span class="tool-icon">🔍</span>
+      <div class="tool-name">Keyword Density Checker</div>
+      <div class="tool-desc">Analyze keyword frequency and density in any content for SEO.</div>
+      <span class="tool-tag seo">seo</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="seo" data-name="url encoder decoder encode decode" onclick="openTool('url')">
+      <span class="tool-icon">🔐</span>
+      <div class="tool-name">URL Encoder / Decoder</div>
+      <div class="tool-desc">Encode or decode URLs to make them safe for use in links and APIs.</div>
+      <span class="tool-tag seo">seo</span>
+    </div>
+
+    <!-- DEV TOOLS -->
+    <div class="tool-card visible" data-cat="dev" data-name="json formatter beautifier validator" onclick="openTool('json')">
+      <span class="tool-icon">⚙️</span>
+      <div class="tool-name">JSON Formatter</div>
+      <div class="tool-desc">Beautify, minify, and validate JSON data with syntax highlighting.</div>
+      <span class="tool-tag dev">dev</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="dev" data-name="base64 encode decode converter" onclick="openTool('base64')">
+      <span class="tool-icon">🔒</span>
+      <div class="tool-name">Base64 Encoder/Decoder</div>
+      <div class="tool-desc">Encode or decode text to/from Base64 format for APIs and data transfer.</div>
+      <span class="tool-tag dev">dev</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="dev" data-name="password generator random secure" onclick="openTool('password')">
+      <span class="tool-icon">🛡️</span>
+      <div class="tool-name">Password Generator</div>
+      <div class="tool-desc">Generate strong, random passwords with custom length and characters.</div>
+      <span class="tool-tag dev">dev</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="dev" data-name="html escape unescape entities" onclick="openTool('htmlescape')">
+      <span class="tool-icon">🏗️</span>
+      <div class="tool-name">HTML Escape / Unescape</div>
+      <div class="tool-desc">Escape or unescape HTML special characters for safe web display.</div>
+      <span class="tool-tag dev">dev</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="dev" data-name="uuid generator unique id" onclick="openTool('uuid')">
+      <span class="tool-icon">🎲</span>
+      <div class="tool-name">UUID Generator</div>
+      <div class="tool-desc">Generate universally unique identifiers (UUIDs) for your projects.</div>
+      <span class="tool-tag dev">dev</span>
+    </div>
+
+    <!-- CALCULATOR TOOLS -->
+    <div class="tool-card visible" data-cat="calc" data-name="age calculator birthday date" onclick="openTool('age')">
+      <span class="tool-icon">🎂</span>
+      <div class="tool-name">Age Calculator</div>
+      <div class="tool-desc">Calculate exact age in years, months, and days from a birthdate.</div>
+      <span class="tool-tag calc">calculator</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="calc" data-name="bmi calculator body mass index" onclick="openTool('bmi')">
+      <span class="tool-icon">⚖️</span>
+      <div class="tool-name">BMI Calculator</div>
+      <div class="tool-desc">Calculate Body Mass Index and see what your weight category means.</div>
+      <span class="tool-tag calc">calculator</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="calc" data-name="percentage calculator percent" onclick="openTool('percent')">
+      <span class="tool-icon">💯</span>
+      <div class="tool-name">Percentage Calculator</div>
+      <div class="tool-desc">Calculate percentages, percentage change, and what % one number is of another.</div>
+      <span class="tool-tag calc">calculator</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="calc" data-name="emi loan calculator interest monthly" onclick="openTool('emi')">
+      <span class="tool-icon">🏦</span>
+      <div class="tool-name">EMI / Loan Calculator</div>
+      <div class="tool-desc">Calculate monthly EMI, total interest, and total payment for any loan.</div>
+      <span class="tool-tag calc">calculator</span>
+    </div>
+
+    <div class="tool-card visible" data-cat="calc" data-name="tip calculator bill split" onclick="openTool('tip')">
+      <span class="tool-icon">🍽️</span>
+      <div class="tool-name">Tip & Bill Splitter</div>
+      <div class="tool-desc">Calculate tip amount and split the bill evenly among friends.</div>
+      <span class="tool-tag calc">calculator</span>
+    </div>
+
+  </div>
+</section>
+
+<footer id="about">
+  <p>Built with ❤️ · <strong style="color:var(--accent)">ToolHive</strong> · Free forever · 
+  <a href="https://search.google.com/search-console" target="_blank">Submit to Google ↗</a>
+  </p>
+  <p style="margin-top:0.5rem">Deploy free on <a href="https://pages.github.com" target="_blank">GitHub Pages</a> or <a href="https://netlify.com" target="_blank">Netlify</a></p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ── FILTER ──────────────────────────────────────────────
+let currentCat = 'all';
+
+function filterCategory(cat, el) {
+  currentCat = cat;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function filterTools() {
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const cards = document.querySelectorAll('.tool-card');
+  let count = 0;
+  cards.forEach(card => {
+    const catMatch = currentCat === 'all' || card.dataset.cat === currentCat;
+    const nameMatch = !q || card.dataset.name.includes(q) || card.querySelector('.tool-name').textContent.toLowerCase().includes(q);
+    if (catMatch && nameMatch) { card.classList.add('visible'); count++; }
+    else card.classList.remove('visible');
+  });
+  document.getElementById('toolCount').textContent = count + ' tool' + (count !== 1 ? 's' : '') + ' available';
+}
+
+// ── MODAL ────────────────────────────────────────────────
+function openTool(id) {
+  const overlay = document.getElementById('modalOverlay');
+  const title = document.getElementById('modalTitle');
+  const body = document.getElementById('modalBody');
+  const tools = getTool(id);
+  title.innerHTML = tools.icon + ' ' + tools.name;
+  body.innerHTML = tools.html;
+  overlay.classList.add('open');
+  if (tools.init) setTimeout(tools.init, 50);
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+// ── COPY UTIL ────────────────────────────────────────────
+function copyText(text, noticeId) {
+  navigator.clipboard.writeText(text).then(() => {
+    const n = document.getElementById(noticeId);
+    if (n) { n.classList.add('show'); setTimeout(() => n.classList.remove('show'), 2000); }
+  });
+}
+
+// ── TOOLS DEFINITIONS ───────────────────────────────────
+function getTool(id) {
+  const tools = {
+
+    wordcount: {
+      icon: '📝', name: 'Word & Character Counter',
+      html: `
+        <label>Paste your text below</label>
+        <textarea id="wcText" rows="8" placeholder="Start typing or paste text here..." oninput="wcCount()"></textarea>
+        <div class="stat-grid" id="wcStats">
+          <div class="stat-item"><div class="stat-item-num" id="wcWords">0</div><div class="stat-item-label">Words</div></div>
+          <div class="stat-item"><div class="stat-item-num" id="wcChars">0</div><div class="stat-item-label">Characters</div></div>
+          <div class="stat-item"><div class="stat-item-num" id="wcNoSpace">0</div><div class="stat-item-label">No Spaces</div></div>
+          <div class="stat-item"><div class="stat-item-num" id="wcSent">0</div><div class="stat-item-label">Sentences</div></div>
+          <div class="stat-item"><div class="stat-item-num" id="wcPara">0</div><div class="stat-item-label">Paragraphs</div></div>
+          <div class="stat-item"><div class="stat-item-num" id="wcRead">0</div><div class="stat-item-label">Read (min)</div></div>
+        </div>`,
+      init: () => {}
+    },
+
+    case: {
+      icon: '🔡', name: 'Case Converter',
+      html: `
+        <label>Input text</label>
+        <textarea id="caseIn" rows="5" placeholder="Type or paste text here..."></textarea>
+        <div class="flex-btns">
+          <button class="btn" onclick="doCase('upper')">UPPERCASE</button>
+          <button class="btn btn-sec" onclick="doCase('lower')">lowercase</button>
+          <button class="btn btn-sec" onclick="doCase('title')">Title Case</button>
+          <button class="btn btn-sec" onclick="doCase('camel')">camelCase</button>
+          <button class="btn btn-sec" onclick="doCase('snake')">snake_case</button>
+        </div>
+        <label>Result <span class="copy-notice" id="caseCopy">Copied!</span></label>
+        <div class="result-box" id="caseOut">Result will appear here...</div>
+        <button class="btn btn-sec" onclick="copyText(document.getElementById('caseOut').textContent,'caseCopy')">Copy Result</button>`
+    },
+
+    lorem: {
+      icon: '📄', name: 'Lorem Ipsum Generator',
+      html: `
+        <label>Number of paragraphs</label>
+        <input type="number" id="loremN" value="3" min="1" max="20">
+        <button class="btn" onclick="genLorem()">Generate</button>
+        <button class="btn btn-sec" onclick="copyText(document.getElementById('loremOut').textContent,'loremCopy')">Copy <span class="copy-notice" id="loremCopy">Copied!</span></button>
+        <div class="result-box" id="loremOut" style="max-height:300px;overflow-y:auto"></div>`
+    },
+
+    reverse: {
+      icon: '🔄', name: 'Text Reverser',
+      html: `
+        <label>Input text</label>
+        <textarea id="revIn" rows="4" placeholder="Enter text to reverse..."></textarea>
+        <div class="flex-btns">
+          <button class="btn" onclick="doReverse('chars')">Reverse Characters</button>
+          <button class="btn btn-sec" onclick="doReverse('words')">Reverse Words</button>
+          <button class="btn btn-sec" onclick="doReverse('lines')">Reverse Lines</button>
+        </div>
+        <label>Result <span class="copy-notice" id="revCopy">Copied!</span></label>
+        <div class="result-box" id="revOut"></div>
+        <button class="btn btn-sec" onclick="copyText(document.getElementById('revOut').textContent,'revCopy')">Copy</button>`
+    },
+
+    dedupe: {
+      icon: '🧹', name: 'Remove Duplicate Lines',
+      html: `
+        <label>Paste lines (one per line)</label>
+        <textarea id="ddIn" rows="8" placeholder="line1\nline2\nline1\nline3..."></textarea>
+        <div class="flex-btns">
+          <button class="btn" onclick="doDedupe(false)">Remove Duplicates</button>
+          <button class="btn btn-sec" onclick="doDedupe(true)">Remove & Sort</button>
+        </div>
+        <label>Result <span class="copy-notice" id="ddCopy">Copied!</span></label>
+        <div class="result-box" id="ddOut"></div>
+        <button class="btn btn-sec" onclick="copyText(document.getElementById('ddOut').textContent,'ddCopy')">Copy</button>`
+    },
+
+    slug: {
+      icon: '🔗', name: 'Text to URL Slug',
+      html: `
+        <label>Enter title or heading</label>
+        <input type="text" id="slugIn" placeholder="My Awesome Blog Post Title!" oninput="doSlug()">
+        <label>URL Slug <span class="copy-notice" id="slugCopy">Copied!</span></label>
+        <div class="result-box" id="slugOut"></div>
+        <button class="btn" onclick="copyText(document.getElementById('slugOut').textContent,'slugCopy')">Copy Slug</button>`
+    },
+
+    colorpicker: {
+      icon: '🎨', name: 'Color Picker & Converter',
+      html: `
+        <label>Pick a color</label>
+        <input type="color" id="colorIn" value="#f0e040" oninput="doColor()">
+        <div class="color-preview" id="colorPreview"></div>
+        <div class="stat-grid" id="colorStats" style="margin-top:1rem">
+          <div class="stat-item"><div class="stat-item-num" id="cHex" style="font-size:1rem">#f0e040</div><div class="stat-item-label">HEX</div></div>
+          <div class="stat-item"><div class="stat-item-num" id="cRgb" style="font-size:0.85rem">240,224,64</div><div class="stat-item-label">RGB</div></div>
+          <div class="stat-item"><div class="stat-item-num" id="cHsl" style="font-size:0.85rem">54°,87%,60%</div><div class="stat-item-label">HSL</div></div>
+        </div>
+        <button class="btn" style="margin-top:1rem" onclick="copyText(document.getElementById('cHex').textContent,'colorCopy')">Copy HEX <span class="copy-notice" id="colorCopy">Copied!</span></button>`,
+      init: () => doColor()
+    },
+
+    gradient: {
+      icon: '🌈', name: 'CSS Gradient Generator',
+      html: `
+        <label>Color 1</label><input type="color" id="g1" value="#f0e040" oninput="doGradient()">
+        <label>Color 2</label><input type="color" id="g2" value="#40e0f0" oninput="doGradient()">
+        <label>Direction</label>
+        <select id="gdir" onchange="doGradient()">
+          <option value="to right">→ Left to Right</option>
+          <option value="to bottom">↓ Top to Bottom</option>
+          <option value="135deg">↘ Diagonal</option>
+          <option value="to top right">↗ Top Right</option>
+        </select>
+        <div class="color-preview" id="gradPreview" style="height:120px;margin-top:1rem"></div>
+        <label>CSS Code <span class="copy-notice" id="gradCopy">Copied!</span></label>
+        <div class="result-box" id="gradOut"></div>
+        <button class="btn" onclick="copyText(document.getElementById('gradOut').textContent,'gradCopy')">Copy CSS</button>`,
+      init: () => doGradient()
+    },
+
+    metatag: {
+      icon: '🏷️', name: 'Meta Tag Generator',
+      html: `
+        <label>Page Title</label><input type="text" id="mtTitle" placeholder="My Awesome Page" oninput="doMeta()">
+        <label>Description (150-160 chars)</label><input type="text" id="mtDesc" placeholder="A brief description of your page..." oninput="doMeta()">
+        <label>Keywords</label><input type="text" id="mtKeys" placeholder="keyword1, keyword2, keyword3" oninput="doMeta()">
+        <label>Author</label><input type="text" id="mtAuth" placeholder="Your Name" oninput="doMeta()">
+        <label>Generated HTML <span class="copy-notice" id="metaCopy">Copied!</span></label>
+        <div class="result-box" id="metaOut" style="max-height:250px;overflow-y:auto"></div>
+        <button class="btn" onclick="copyText(document.getElementById('metaOut').textContent,'metaCopy')">Copy HTML</button>`
+    },
+
+    keyword: {
+      icon: '🔍', name: 'Keyword Density Checker',
+      html: `
+        <label>Paste your content</label>
+        <textarea id="kwText" rows="7" placeholder="Paste your article or content here..."></textarea>
+        <button class="btn" onclick="doKeyword()">Analyze Keywords</button>
+        <div class="result-box" id="kwOut" style="max-height:300px;overflow-y:auto"></div>`
+    },
+
+    url: {
+      icon: '🔐', name: 'URL Encoder / Decoder',
+      html: `
+        <label>Input</label>
+        <textarea id="urlIn" rows="4" placeholder="Enter URL or text..."></textarea>
+        <div class="flex-btns">
+          <button class="btn" onclick="doUrl('encode')">Encode URL</button>
+          <button class="btn btn-sec" onclick="doUrl('decode')">Decode URL</button>
+        </div>
+        <label>Result <span class="copy-notice" id="urlCopy">Copied!</span></label>
+        <div class="result-box" id="urlOut"></div>
+        <button class="btn btn-sec" onclick="copyText(document.getElementById('urlOut').textContent,'urlCopy')">Copy</button>`
+    },
+
+    json: {
+      icon: '⚙️', name: 'JSON Formatter',
+      html: `
+        <label>Paste JSON</label>
+        <textarea id="jsonIn" rows="7" placeholder='{"name":"ToolHive","free":true}'></textarea>
+        <div class="flex-btns">
+          <button class="btn" onclick="doJson('format')">Beautify</button>
+          <button class="btn btn-sec" onclick="doJson('minify')">Minify</button>
+          <button class="btn btn-sec" onclick="doJson('validate')">Validate</button>
+        </div>
+        <label>Result <span class="copy-notice" id="jsonCopy">Copied!</span></label>
+        <div class="result-box" id="jsonOut" style="max-height:280px;overflow-y:auto"></div>
+        <button class="btn btn-sec" onclick="copyText(document.getElementById('jsonOut').textContent,'jsonCopy')">Copy</button>`
+    },
+
+    base64: {
+      icon: '🔒', name: 'Base64 Encoder / Decoder',
+      html: `
+        <label>Input text</label>
+        <textarea id="b64In" rows="5" placeholder="Enter text or Base64 string..."></textarea>
+        <div class="flex-btns">
+          <button class="btn" onclick="doB64('encode')">Encode to Base64</button>
+          <button class="btn btn-sec" onclick="doB64('decode')">Decode from Base64</button>
+        </div>
+        <label>Result <span class="copy-notice" id="b64Copy">Copied!</span></label>
+        <div class="result-box" id="b64Out"></div>
+        <button class="btn btn-sec" onclick="copyText(document.getElementById('b64Out').textContent,'b64Copy')">Copy</button>`
+    },
+
+    password: {
+      icon: '🛡️', name: 'Password Generator',
+      html: `
+        <label>Length: <span id="pwLenLabel">16</span></label>
+        <input type="range" id="pwLen" min="6" max="64" value="16" oninput="document.getElementById('pwLenLabel').textContent=this.value;genPw()" style="width:100%;accent-color:var(--accent)">
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:0.5rem">
+          <label style="display:flex;align-items:center;gap:0.4rem;margin:0"><input type="checkbox" id="pwUpper" checked onchange="genPw()"> Uppercase</label>
+          <label style="display:flex;align-items:center;gap:0.4rem;margin:0"><input type="checkbox" id="pwLower" checked onchange="genPw()"> Lowercase</label>
+          <label style="display:flex;align-items:center;gap:0.4rem;margin:0"><input type="checkbox" id="pwNum" checked onchange="genPw()"> Numbers</label>
+          <label style="display:flex;align-items:center;gap:0.4rem;margin:0"><input type="checkbox" id="pwSym" onchange="genPw()"> Symbols</label>
+        </div>
+        <label>Generated Password <span class="copy-notice" id="pwCopy">Copied!</span></label>
+        <div class="result-box" id="pwOut" style="font-size:1.1rem;letter-spacing:0.05em"></div>
+        <div class="flex-btns">
+          <button class="btn" onclick="genPw()">🔁 Regenerate</button>
+          <button class="btn btn-sec" onclick="copyText(document.getElementById('pwOut').textContent,'pwCopy')">Copy</button>
+        </div>`,
+      init: () => genPw()
+    },
+
+    htmlescape: {
+      icon: '🏗️', name: 'HTML Escape / Unescape',
+      html: `
+        <label>Input</label>
+        <textarea id="heIn" rows="6" placeholder="<div class='test'>Hello & World</div>"></textarea>
+        <div class="flex-btns">
+          <button class="btn" onclick="doHe('escape')">Escape HTML</button>
+          <button class="btn btn-sec" onclick="doHe('unescape')">Unescape HTML</button>
+        </div>
+        <label>Result <span class="copy-notice" id="heCopy">Copied!</span></label>
+        <div class="result-box" id="heOut"></div>
+        <button class="btn btn-sec" onclick="copyText(document.getElementById('heOut').textContent,'heCopy')">Copy</button>`
+    },
+
+    uuid: {
+      icon: '🎲', name: 'UUID Generator',
+      html: `
+        <label>Number of UUIDs</label>
+        <input type="number" id="uuidN" value="5" min="1" max="50">
+        <button class="btn" onclick="genUuid()" style="margin-top:1rem">Generate UUIDs</button>
+        <button class="btn btn-sec" onclick="copyText(document.getElementById('uuidOut').textContent,'uuidCopy')">Copy All <span class="copy-notice" id="uuidCopy">Copied!</span></button>
+        <div class="result-box" id="uuidOut" style="max-height:280px;overflow-y:auto"></div>`,
+      init: () => genUuid()
+    },
+
+    age: {
+      icon: '🎂', name: 'Age Calculator',
+      html: `
+        <label>Date of Birth</label>
+        <input type="text" id="ageIn" placeholder="YYYY-MM-DD e.g. 1998-05-15">
+        <button class="btn" onclick="calcAge()">Calculate Age</button>
+        <div class="result-box" id="ageOut"></div>`
+    },
+
+    bmi: {
+      icon: '⚖️', name: 'BMI Calculator',
+      html: `
+        <label>Weight (kg)</label><input type="number" id="bmiW" placeholder="70">
+        <label>Height (cm)</label><input type="number" id="bmiH" placeholder="175">
+        <button class="btn" onclick="calcBmi()">Calculate BMI</button>
+        <div class="result-box" id="bmiOut"></div>`
+    },
+
+    percent: {
+      icon: '💯', name: 'Percentage Calculator',
+      html: `
+        <label>What is <input type="number" id="pA" style="width:80px;display:inline-block;margin:0 0.3rem"> % of <input type="number" id="pB" style="width:80px;display:inline-block;margin:0 0.3rem"> ?</label>
+        <button class="btn" onclick="calcPercent('of')">Calculate</button>
+        <div class="result-box" id="percentOut"></div>
+        <label style="margin-top:1.5rem">What % is <input type="number" id="pC" style="width:80px;display:inline-block;margin:0 0.3rem"> of <input type="number" id="pD" style="width:80px;display:inline-block;margin:0 0.3rem"> ?</label>
+        <button class="btn" onclick="calcPercent('is')">Calculate</button>`
+    },
+
+    emi: {
+      icon: '🏦', name: 'EMI / Loan Calculator',
+      html: `
+        <label>Loan Amount (₹)</label><input type="number" id="emiP" placeholder="500000">
+        <label>Annual Interest Rate (%)</label><input type="number" id="emiR" placeholder="8.5" step="0.1">
+        <label>Loan Tenure (months)</label><input type="number" id="emiN" placeholder="60">
+        <button class="btn" onclick="calcEmi()">Calculate EMI</button>
+        <div class="result-box" id="emiOut"></div>`
+    },
+
+    tip: {
+      icon: '🍽️', name: 'Tip & Bill Splitter',
+      html: `
+        <label>Bill Amount (₹)</label><input type="number" id="tipBill" placeholder="1200">
+        <label>Tip %</label><input type="number" id="tipPct" value="15">
+        <label>Number of people</label><input type="number" id="tipPpl" value="4" min="1">
+        <button class="btn" onclick="calcTip()">Calculate</button>
+        <div class="result-box" id="tipOut"></div>`
+    }
+  };
+  return tools[id];
+}
+
+// ── TOOL LOGIC ───────────────────────────────────────────
+
+function wcCount() {
+  const t = document.getElementById('wcText').value;
+  const words = t.trim() ? t.trim().split(/\s+/).length : 0;
+  document.getElementById('wcWords').textContent = words;
+  document.getElementById('wcChars').textContent = t.length;
+  document.getElementById('wcNoSpace').textContent = t.replace(/\s/g,'').length;
+  document.getElementById('wcSent').textContent = t.split(/[.!?]+/).filter(s=>s.trim()).length;
+  document.getElementById('wcPara').textContent = t.split(/\n\s*\n/).filter(p=>p.trim()).length || (t.trim() ? 1 : 0);
+  document.getElementById('wcRead').textContent = Math.ceil(words / 200);
+}
+
+function doCase(type) {
+  const t = document.getElementById('caseIn').value;
+  let out = '';
+  if (type==='upper') out = t.toUpperCase();
+  else if (type==='lower') out = t.toLowerCase();
+  else if (type==='title') out = t.replace(/\b\w/g, c=>c.toUpperCase());
+  else if (type==='camel') out = t.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g,(m,c)=>c.toUpperCase());
+  else if (type==='snake') out = t.toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,'');
+  document.getElementById('caseOut').textContent = out;
+}
+
+const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+const LOREM2 = "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.";
+const LOREM3 = "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.";
+const paras = [LOREM, LOREM2, LOREM3];
+
+function genLorem() {
+  const n = parseInt(document.getElementById('loremN').value) || 3;
+  let out = '';
+  for (let i=0; i<n; i++) out += paras[i%paras.length] + '\n\n';
+  document.getElementById('loremOut').textContent = out.trim();
+}
+
+function doReverse(type) {
+  const t = document.getElementById('revIn').value;
+  let out = '';
+  if (type==='chars') out = t.split('').reverse().join('');
+  else if (type==='words') out = t.split(' ').reverse().join(' ');
+  else out = t.split('\n').reverse().join('\n');
+  document.getElementById('revOut').textContent = out;
+}
+
+function doDedupe(sort) {
+  const lines = document.getElementById('ddIn').value.split('\n');
+  let unique = [...new Set(lines.map(l=>l.trim()))].filter(Boolean);
+  if (sort) unique.sort();
+  document.getElementById('ddOut').textContent = unique.join('\n');
+}
+
+function doSlug() {
+  const t = document.getElementById('slugIn').value;
+  const slug = t.toLowerCase().trim().replace(/[^\w\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-');
+  document.getElementById('slugOut').textContent = slug;
+}
+
+function doColor() {
+  const hex = document.getElementById('colorIn').value;
+  document.getElementById('colorPreview').style.background = hex;
+  document.getElementById('cHex').textContent = hex.toUpperCase();
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  document.getElementById('cRgb').textContent = `${r},${g},${b}`;
+  const r1=r/255,g1=g/255,b1=b/255;
+  const max=Math.max(r1,g1,b1),min=Math.min(r1,g1,b1);
+  let h,s,l=(max+min)/2;
+  if(max===min){h=s=0;}else{const d=max-min;s=l>0.5?d/(2-max-min):d/(max+min);switch(max){case r1:h=((g1-b1)/d+(g1<b1?6:0))/6;break;case g1:h=((b1-r1)/d+2)/6;break;default:h=((r1-g1)/d+4)/6;}}
+  document.getElementById('cHsl').textContent = `${Math.round(h*360)}°,${Math.round(s*100)}%,${Math.round(l*100)}%`;
+}
+
+function doGradient() {
+  const c1=document.getElementById('g1').value;
+  const c2=document.getElementById('g2').value;
+  const dir=document.getElementById('gdir').value;
+  const css = `linear-gradient(${dir}, ${c1}, ${c2})`;
+  document.getElementById('gradPreview').style.background = css;
+  document.getElementById('gradOut').textContent = `background: ${css};`;
+}
+
+function doMeta() {
+  const title=document.getElementById('mtTitle').value;
+  const desc=document.getElementById('mtDesc').value;
+  const keys=document.getElementById('mtKeys').value;
+  const auth=document.getElementById('mtAuth').value;
+  const html = `<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+<meta name="keywords" content="${keys}">
+<meta name="author" content="${auth}">
+<!-- Open Graph -->
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:type" content="website">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${desc}">`;
+  document.getElementById('metaOut').textContent = html;
+}
+
+function doKeyword() {
+  const text = document.getElementById('kwText').value.toLowerCase();
+  const words = text.match(/\b[a-z]{3,}\b/g) || [];
+  const freq = {};
+  words.forEach(w => freq[w]=(freq[w]||0)+1);
+  const sorted = Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,20);
+  let out = `Top Keywords (${words.length} total words):\n\n`;
+  sorted.forEach(([w,c]) => {
+    const pct = ((c/words.length)*100).toFixed(1);
+    out += `${w.padEnd(20)} ${c}x  (${pct}%)\n`;
+  });
+  document.getElementById('kwOut').textContent = out;
+}
+
+function doUrl(type) {
+  const t = document.getElementById('urlIn').value;
+  try {
+    document.getElementById('urlOut').textContent = type==='encode' ? encodeURIComponent(t) : decodeURIComponent(t);
+  } catch(e) { document.getElementById('urlOut').textContent = 'Error: Invalid input'; }
+}
+
+function doJson(type) {
+  const t = document.getElementById('jsonIn').value;
+  const out = document.getElementById('jsonOut');
+  try {
+    const parsed = JSON.parse(t);
+    if (type==='format') out.textContent = JSON.stringify(parsed, null, 2);
+    else if (type==='minify') out.textContent = JSON.stringify(parsed);
+    else out.textContent = '✅ Valid JSON! No errors found.';
+  } catch(e) { out.textContent = '❌ Invalid JSON: ' + e.message; }
+}
+
+function doB64(type) {
+  const t = document.getElementById('b64In').value;
+  try {
+    document.getElementById('b64Out').textContent = type==='encode' ? btoa(unescape(encodeURIComponent(t))) : decodeURIComponent(escape(atob(t)));
+  } catch(e) { document.getElementById('b64Out').textContent = 'Error: ' + e.message; }
+}
+
+function genPw() {
+  const len = parseInt(document.getElementById('pwLen').value);
+  const upper = document.getElementById('pwUpper').checked ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : '';
+  const lower = document.getElementById('pwLower').checked ? 'abcdefghijklmnopqrstuvwxyz' : '';
+  const nums = document.getElementById('pwNum').checked ? '0123456789' : '';
+  const syms = document.getElementById('pwSym').checked ? '!@#$%^&*()_+-=[]{}|;:,.<>?' : '';
+  const chars = upper+lower+nums+syms || 'abcdefghijklmnopqrstuvwxyz';
+  let pw = '';
+  for (let i=0; i<len; i++) pw += chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('pwOut').textContent = pw;
+}
+
+function doHe(type) {
+  const t = document.getElementById('heIn').value;
+  let out = '';
+  if (type==='escape') {
+    out = t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  } else {
+    out = t.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+  }
+  document.getElementById('heOut').textContent = out;
+}
+
+function genUuid() {
+  const n = parseInt(document.getElementById('uuidN').value) || 5;
+  const uuids = [];
+  for (let i=0; i<n; i++) {
+    uuids.push('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{
+      const r=Math.random()*16|0;
+      return (c==='x'?r:(r&0x3|0x8)).toString(16);
+    }));
+  }
+  document.getElementById('uuidOut').textContent = uuids.join('\n');
+}
+
+function calcAge() {
+  const d = new Date(document.getElementById('ageIn').value);
+  if (isNaN(d)) { document.getElementById('ageOut').textContent='Invalid date. Use YYYY-MM-DD format.'; return; }
+  const now = new Date();
+  let years = now.getFullYear()-d.getFullYear();
+  let months = now.getMonth()-d.getMonth();
+  let days = now.getDate()-d.getDate();
+  if (days<0) { months--; days+=new Date(now.getFullYear(),now.getMonth(),0).getDate(); }
+  if (months<0) { years--; months+=12; }
+  const totalDays = Math.floor((now-d)/86400000);
+  document.getElementById('ageOut').textContent = `Age: ${years} years, ${months} months, ${days} days\nTotal Days Lived: ${totalDays.toLocaleString()}\nTotal Weeks: ${Math.floor(totalDays/7).toLocaleString()}`;
+}
+
+function calcBmi() {
+  const w=parseFloat(document.getElementById('bmiW').value);
+  const h=parseFloat(document.getElementById('bmiH').value)/100;
+  if(!w||!h){document.getElementById('bmiOut').textContent='Please enter weight and height.';return;}
+  const bmi=(w/(h*h)).toFixed(1);
+  let cat='';
+  if(bmi<18.5)cat='Underweight';
+  else if(bmi<25)cat='Normal weight ✅';
+  else if(bmi<30)cat='Overweight';
+  else cat='Obese';
+  document.getElementById('bmiOut').textContent=`BMI: ${bmi}\nCategory: ${cat}\n\nHealthy BMI range: 18.5 – 24.9`;
+}
+
+function calcPercent(type) {
+  if (type==='of') {
+    const a=parseFloat(document.getElementById('pA').value);
+    const b=parseFloat(document.getElementById('pB').value);
+    document.getElementById('percentOut').textContent = `${a}% of ${b} = ${(a/100*b).toFixed(4)}`;
+  } else {
+    const c=parseFloat(document.getElementById('pC').value);
+    const d=parseFloat(document.getElementById('pD').value);
+    document.getElementById('percentOut').textContent = `${c} is ${(c/d*100).toFixed(4)}% of ${d}`;
+  }
+}
+
+function calcEmi() {
+  const P=parseFloat(document.getElementById('emiP').value);
+  const r=parseFloat(document.getElementById('emiR').value)/12/100;
+  const n=parseInt(document.getElementById('emiN').value);
+  if(!P||!r||!n){document.getElementById('emiOut').textContent='Fill all fields.';return;}
+  const emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const total=emi*n;
+  const interest=total-P;
+  document.getElementById('emiOut').textContent=`Monthly EMI: ₹${emi.toFixed(2)}\nTotal Payment: ₹${total.toFixed(2)}\nTotal Interest: ₹${interest.toFixed(2)}\nPrincipal: ₹${P.toFixed(2)}`;
+}
+
+function calcTip() {
+  const bill=parseFloat(document.getElementById('tipBill').value)||0;
+  const pct=parseFloat(document.getElementById('tipPct').value)||15;
+  const ppl=parseInt(document.getElementById('tipPpl').value)||1;
+  const tip=bill*pct/100;
+  const total=bill+tip;
+  const perPerson=total/ppl;
+  document.getElementById('tipOut').textContent=`Tip Amount: ₹${tip.toFixed(2)}\nTotal Bill: ₹${total.toFixed(2)}\nPer Person: ₹${perPerson.toFixed(2)}\nTip per person: ₹${(tip/ppl).toFixed(2)}`;
+}
+
+// init count
+document.getElementById('toolCount').textContent = document.querySelectorAll('.tool-card').length + ' tools available';
+</script>
+</body>
+</html>
